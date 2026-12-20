@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101e"><meta name="description" content="Laser Lock — a three-level laser reflection puzzle.">
+<title>LASER LOCK // G0019</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#" aria-label="Laser Lock home"><span class="brand-mark">◈</span><span>LASER<span class="accent">LOCK</span><small>G0019 · OPTICAL SECURITY SYSTEM</small></span></a><div class="top-actions"><span class="live-pill"><i></i> SYSTEM ONLINE</span><button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫</button></div></header>
+<main>
+<section id="welcome" class="welcome panel">
+<div class="hero-copy"><p class="eyebrow">RESTRICTED FACILITY · PUZZLE SIMULATION</p><h1>Redirect the beam.<br><em>Unlock the gate.</em></h1><p class="intro">Rotate precision mirrors, guide every laser through the chamber, and power the security gate. Three increasingly challenging rooms are waiting.</p><div class="hero-actions"><button id="startBtn" class="primary-btn">INITIALIZE MISSION <span>↗</span></button><button id="howBtn" class="secondary-btn">HOW TO PLAY</button></div><div class="feature-row"><span>✦ 3 LEVELS</span><span>◉ TOUCH READY</span><span>⌁ 3D LIGHT FX</span></div></div>
+<div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="laser-demo"><span class="beam beam-one"></span><span class="beam beam-two"></span><span class="mirror-demo">◇</span><span class="gate-demo">▥</span></div><div class="hero-label label-a">PHOTON ROUTE / 01</div><div class="hero-label label-b">SECURITY GATE</div></div>
+</section>
+<section id="instructions" class="panel instructions hidden"><div class="section-head"><div><p class="eyebrow">FIELD MANUAL / QUICK START</p><h2>How to play</h2></div><button id="closeHow" class="icon-btn" aria-label="Close instructions">✕</button></div><div class="instruction-grid"><article><b class="step-no">01</b><h3>Find the mirrors</h3><p>Blue diamond tiles are rotatable mirrors. Tap or click one to turn it 90 degrees.</p></article><article><b class="step-no">02</b><h3>Trace the beam</h3><p>Follow the glowing laser from the emitter. A mirror redirects the beam along a new path.</p></article><article><b class="step-no">03</b><h3>Power the gate</h3><p>Connect the beam to the gate. Avoid dark blockers and finish before the timer reaches zero.</p></article></div><div class="controls-note"><span><kbd>CLICK / TAP</kbd> Rotate mirror</span><span><kbd>R</kbd> Rotate selected</span><span><kbd>← → ↑ ↓</kbd> Select mirror</span><span><kbd>ENTER</kbd> Start / next level</span><span><kbd>ESC</kbd> Pause</span></div><button id="playFromHow" class="primary-btn">GOT IT — LET'S PLAY <span>↗</span></button></section>
+<section id="game" class="game-layout hidden">
+<div class="game-heading"><div><p class="eyebrow">MISSION CONTROL / ACTIVE CHAMBER</p><h2 id="levelName">01 · Calibration</h2><p id="levelHint" class="level-hint">Learn to redirect the beam.</p></div><button id="pauseBtn" class="secondary-btn small">Ⅱ PAUSE</button></div>
+<div class="hud"><div class="hud-card"><span>LEVEL</span><strong id="levelNum">01 / 03</strong></div><div class="hud-card"><span>TIME LEFT</span><strong id="timer" class="timer">00:45</strong></div><div class="hud-card"><span>ROTATIONS</span><strong id="moves">00</strong></div><div class="hud-card"><span>GATE POWER</span><strong id="power">0%</strong></div></div>
+<div class="board-wrap"><div class="board-top"><span><i class="status-dot"></i> OPTICAL GRID ACTIVE</span><span id="boardStatus">ROUTE NOT CONNECTED</span></div><canvas id="board" width="700" height="700" aria-label="Laser puzzle board. Select a mirror to rotate it."></canvas><div class="board-bottom"><span>EMITTER <b>●</b></span><span>REFLECTION GRID <b>◇</b></span><span>GATE <b>▥</b></span></div></div>
+<div class="game-controls"><button id="rotateBtn" class="primary-btn">↻ ROTATE MIRROR</button><button id="resetBtn" class="secondary-btn">↺ RESET LEVEL</button><button id="hintBtn" class="secondary-btn">✧ HINT</button></div>
+<p class="mobile-tip">Touch a blue mirror tile to rotate it. Use the rotate button for the selected mirror.</p>
+</section>
+<section id="result" class="panel result hidden"><div class="result-symbol" id="resultSymbol">✦</div><p class="eyebrow" id="resultEyebrow">CHAMBER CLEARED</p><h2 id="resultTitle">Gate unlocked.</h2><p id="resultText">Excellent optical alignment.</p><div class="result-stats"><div><span>ROTATIONS</span><strong id="resultMoves">0</strong></div><div><span>TIME LEFT</span><strong id="resultTime">00:00</strong></div><div><span>RATING</span><strong id="resultRating">★★★</strong></div></div><button id="nextBtn" class="primary-btn">NEXT CHAMBER <span>↗</span></button><button id="retryBtn" class="secondary-btn">RETRY LEVEL</button></section>
+</main><footer><span>LASER LOCK <b>G0019</b></span><span>THINK IN ANGLES. MOVE WITH PURPOSE.</span><span>© 2026 · OPTICAL LABS</span></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="game.js"></script>
+</body></html>
